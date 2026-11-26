@@ -163,7 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .grid p{margin:10px 0 0;display:flex;justify-content:space-between;gap:10px;font:400 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A8A398}
 
 /* ---------- sobre ---------- */
-.sobre{position:relative;z-index:2;background:var(--tinta);color:var(--papel);padding:clamp(72px,8vw,112px) max(6vw,20px) 44px}
+.sobre{position:relative;z-index:2;background:var(--tinta);color:var(--papel);min-height:var(--fh);display:flex;align-items:center;padding:clamp(72px,8vw,112px) max(6vw,20px) 44px}
 .sobre .w{max-width:1240px;margin:auto;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,7vw,120px);row-gap:0;align-items:center}
 .perfil{display:flex;flex-direction:column;align-items:center;text-align:center}
 .avatar{position:relative;width:clamp(180px,22vw,280px);aspect-ratio:1;border-radius:50%;padding:7px}
@@ -209,7 +209,7 @@ footer .ct a{color:var(--ink)}
     <button data-go="inicio">Início</button>
     <button data-go="ensaio">Ensaio</button>
     <button data-go="indice">Índice</button>
-    <button data-go="sobre">Sobre</button>
+    <button data-go="autor">Autor</button>
     <small>Maio · 2024 · RS</small>
   </nav>
 </div>
@@ -242,7 +242,7 @@ footer .ct a{color:var(--ink)}
   <div class="grid" id="grid"></div>
 </div>
 
-<section class="sobre" id="sobre">
+<section class="sobre" id="autor">
   <div class="w">
     <div class="perfil">
       <div class="avatar"><span class="anel"></span><img src="autor.jpg" alt="Retrato de Mauricio Tonetto" loading="lazy"></div>
@@ -483,7 +483,10 @@ function upd() {
   legN.textContent = n + '/' + pad(total);
 }
 addEventListener('scroll', upd, {passive: true}); addEventListener('resize', () => { atual = -1; upd(); }); upd();
-const irPara = i => scrollTo({top: ensaio.offsetTop + i * fh(), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+/* saltos longos são instantâneos (rolagem suave por dezenas de telas falha em alguns navegadores) */
+const vai = top => { const longe = Math.abs(top - scrollY) > innerHeight * 3, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  scrollTo({top, behavior: longe || calmo ? 'auto' : 'smooth'}); };
+const irPara = i => vai(ensaio.offsetTop + i * fh());
 
 /* ======== menu ======== */
 const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
@@ -506,7 +509,7 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
   setIdx(false);
   if (g === 'inicio') irPara(0);
   else if (g === 'ensaio') irPara(1);
-  else document.getElementById('sobre').scrollIntoView({behavior: 'smooth'});
+  else if (g === 'autor') vai(document.getElementById('autor').getBoundingClientRect().top + scrollY);
 }));
 
 /* ======== teclado ======== */
