@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natureza em Fúria — Mauricio Tonetto</title>
+<meta name="description" content="Fotografias da maior enchente da história do Rio Grande do Sul, por Mauricio Tonetto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mauriciotonetto.github.io/enchente-rs/">
+<meta property="og:title" content="Natureza em Fúria — Mauricio Tonetto">
+<meta property="og:description" content="Fotografias da maior enchente da história do Rio Grande do Sul.">
+<meta property="og:image" content="https://mauriciotonetto.github.io/enchente-rs/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mauriciotonetto.github.io/enchente-rs/preview.jpg">
+<meta name="theme-color" content="#14130F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, documental, silencioso — as fotos falam, o site recua.
+   IDEA: a régua do cais — cada foto é uma leitura de nível; o site se comporta como uma régua de cheia.
+   PICTURE: abertura com a régua desenhada subindo até 5,35; depois, foto em tela cheia, uma por vez, empilhando.
+   COLOUR and TYPE: Tinta e Papel (marca Tonetto), âmbar só como marca d'água da cota; Fraunces + Archivo + Space Mono nas legendas.
+   LAYOUT: referência Minorstep — pílula de menu no topo, pílula de legenda embaixo, fotos que deslizam uma sobre a outra. */
+:root{color-scheme:light dark;
+  --tinta:#14130F;--papel:#F4F2EC;--ambar:#B0532E;--grafite:#5E5A52;--linha:#D8D2C5;--sombra:#3A382F;
+  --bg:light-dark(#F4F2EC,#14130F);--ink:light-dark(#14130F,#F4F2EC);--sub:light-dark(#5E5A52,#A8A398);--rule:light-dark(#D8D2C5,#3A382F);
+  --display:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
+  --glass:rgba(20,19,15,.52);--fh:100vh}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports(height:100svh){:root{--fh:100svh}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--tinta);color:var(--papel);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
+
+/* ---------- pílulas (referência) ---------- */
+.pill{position:fixed;left:50%;transform:translateX(-50%);z-index:30;background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+  border-radius:8px;color:var(--papel);box-shadow:0 0 0 1px rgba(244,242,236,.06) inset}
+.menu{top:12px;width:min(234px,calc(100% - 24px));overflow:hidden;transition:height .5s cubic-bezier(.2,.7,.1,1);height:40px}
+.menu.open{height:206px}
+.menu-btn{display:flex;align-items:center;justify-content:space-between;width:100%;height:40px;padding:0 12px;
+  font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.menu-btn i{width:11px;height:11px;border:1.3px solid currentColor;border-radius:50%;transition:background .3s}
+.menu.open .menu-btn i{background:currentColor}
+.menu nav{border-top:1px solid rgba(244,242,236,.14);padding:10px 12px 14px;display:grid;gap:2px}
+.menu nav button{text-align:left;font:400 14px/1.9 var(--sans);opacity:.62;transition:opacity .2s;min-height:30px}
+.menu nav button:hover,.menu nav button.cur-sec{opacity:1}
+.menu nav small{font:400 10px/1 var(--mono);opacity:.5;margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
+
+.leg{bottom:12px;width:max-content;min-width:min(476px,calc(100% - 24px));max-width:calc(100% - 24px);height:40px;display:flex;align-items:center;transition:opacity .4s,transform .4s}
+.leg.hide{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.leg .t{flex:1;padding:0 12px;font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg .d{padding:0 12px;font:500 13px/1 var(--sans);white-space:nowrap}
+.leg .g{display:flex;align-items:center;gap:8px;height:100%;padding:0 12px;border-left:1px solid rgba(244,242,236,.16);font:400 10px/1 var(--mono);opacity:.9}
+.leg svg{width:16px;height:16px;display:block}
+
+/* ---------- cursor ---------- */
+.cur{position:fixed;left:0;top:0;z-index:50;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.4px solid #fff;border-radius:50%;
+  pointer-events:none;mix-blend-mode:difference;transition:width .35s,height .35s,margin .35s;display:none}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+@media (pointer:fine){.cur{display:block}body,button{cursor:none}}
+
+/* ---------- ensaio: quadros empilhados ---------- */
+#ensaio{position:relative}
+.q{position:sticky;top:0;height:var(--fh);overflow:hidden;background:var(--tinta)}
+.q img,.q .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.q.on img,.q.on .ph{transform:scale(1)}
+/* trio de verticais: lado a lado e simétricas; em tela em pé, viram um carrossel lateral */
+.trio{position:absolute;inset:60px 5vw;display:flex;justify-content:center;align-items:center;gap:1.4vw}
+.trio figure{position:relative;margin:0;height:100%;aspect-ratio:2/3;flex:0 1 auto;max-width:calc((100% - 2.8vw)/3);overflow:hidden;background:#1d1c18}
+.tri.n4 .trio figure,.tri.n5 .trio figure{height:auto;max-height:100%;flex:1 1 0;max-width:none;aspect-ratio:2/3}
+.tri.n4 .trio,.tri.n5 .trio{gap:1vw}
+.q .trio img{transition-delay:calc(var(--k) * .12s)}
+@media (orientation:portrait){
+  .trio{inset:0;justify-content:flex-start;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .trio::-webkit-scrollbar{display:none}
+  .trio figure,.tri.n4 .trio figure,.tri.n5 .trio figure{flex:0 0 100%;max-width:none;max-height:none;height:100%;aspect-ratio:auto;scroll-snap-align:start}
+  .tri.n4 .trio,.tri.n5 .trio{gap:0}
+}
+/* dupla: vertical + horizontal lado a lado, mesma altura */
+.dupla{position:absolute;inset:60px 5vw;display:flex;justify-content:center;align-items:center;gap:1.4vw}
+.dupla figure{position:relative;margin:0;flex:none;height:min(100%,calc((90vw - 1.4vw) / 2.1667));overflow:hidden;background:#1d1c18}
+.dupla .fv{aspect-ratio:2/3}.dupla .fh{aspect-ratio:3/2}
+.q .dupla img{transition-delay:calc(var(--k) * .12s)}
+@media (orientation:portrait){
+  .dupla{inset:0;justify-content:flex-start;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .dupla::-webkit-scrollbar{display:none}
+  .dupla figure{width:100%;height:100%;aspect-ratio:auto;scroll-snap-align:start;background:var(--tinta)}
+  .q .dupla .fh img{inset:64px 0;height:calc(100% - 128px);object-fit:contain}
+}
+/* verticais: inteiras sobre fundo escuro; horizontais: tela cheia. Em tela em pé, inverte. */
+.q.v img{inset:60px 5vw;width:calc(100% - 10vw);height:calc(100% - 120px);object-fit:contain}
+@media (orientation:portrait){
+  .q.v img{inset:0;width:100%;height:100%;object-fit:cover}
+  .q.h img{inset:64px 0;width:100%;height:calc(100% - 128px);object-fit:contain}
+}
+.q.contain .ph{inset:9vh 6vw;width:auto;height:auto}
+.q.contain img{object-fit:contain;inset:9vh 6vw;width:auto;height:auto;max-width:88vw;max-height:82vh;margin:auto}
+.ph{display:grid;place-items:center;background:
+  radial-gradient(120% 80% at var(--x,30%) var(--y,70%),hsl(var(--h) 18% 34%) 0,hsl(var(--h) 14% 16%) 55%,#0d0c0a 100%)}
+.ph::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph b{font:300 clamp(120px,26vw,360px)/.8 var(--display);color:transparent;-webkit-text-stroke:1px rgba(244,242,236,.22);font-variation-settings:"opsz" 144}
+.ph span{position:absolute;top:50%;left:50%;transform:translate(-50%,calc(clamp(80px,15vw,200px)));font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,242,236,.5);white-space:nowrap}
+
+/* abertura */
+.abre{display:grid;grid-template-columns:minmax(0,1fr);align-items:end;padding:96px max(6vw,20px) 88px}
+.abre h1{margin:0;display:flex;flex-direction:column;color:var(--papel);text-transform:uppercase;font:800 clamp(64px,11.6vw,196px)/.96 var(--sans);font-variation-settings:"wdth" 64;font-stretch:64%;letter-spacing:-.012em;text-shadow:0 2px 50px rgba(20,19,15,.45)}
+.abre .sub{margin:30px 0 0;display:flex;align-items:flex-start;gap:16px;max-width:none;font:italic 300 clamp(19px,1.9vw,27px)/1.3 var(--display);font-variation-settings:"opsz" 36;color:#EDE9E0;letter-spacing:-.005em}
+.abre .sub::before{content:"";flex:none;width:44px;height:2px;margin-top:.68em;background:var(--ambar)}
+.abre .cred{margin-top:28px;display:flex;align-items:center}
+.abre .ig{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 20px 6px 6px;border-radius:999px;background:rgba(20,19,15,.42);border:1px solid rgba(244,242,236,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 16px/1 var(--sans);letter-spacing:.01em;color:var(--papel);text-decoration:none;transition:background .25s,border-color .25s,transform .25s}
+.abre .ig:hover{background:rgba(20,19,15,.65);border-color:rgba(244,242,236,.45);transform:translateY(-1px)}
+.abre .ig-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.abre .ig-ico svg{width:20px;height:20px}
+.desce{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8E897E;animation:pis 2.4s ease-in-out infinite}
+@keyframes pis{50%{opacity:.25}}
+/* capa: o homem fica à direita do título — a foto é ampliada a partir da borda esquerda */
+.abre img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;
+  transform-origin:0 82%;transform:scale(1.22);transition:transform 6s cubic-bezier(.2,.6,.1,1)}
+.ready .abre .bg{transform:scale(1.15)}
+.abre .veu{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(20,19,15,.82) 0,rgba(20,19,15,.55) 30%,rgba(20,19,15,.12) 52%,transparent 64%),
+  linear-gradient(180deg,rgba(20,19,15,.45) 0,transparent 22%,transparent 62%,rgba(20,19,15,.85) 100%)}
+.abre .txt{position:relative;z-index:1}
+.abre .desce{z-index:1;color:#BDB8AD}
+
+/* capítulos */
+.cap{display:grid;place-content:center;padding:0 max(8vw,24px);background:var(--tinta)}
+/* apresentação */
+.intro{display:grid;place-items:center;padding:84px max(6vw,20px) 84px;background:var(--tinta)}
+.i-box{width:min(100%,1040px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.i-box p{margin:0}
+.i-lead{max-width:15em;font:800 clamp(32px,min(5.1vw,8.6vh),82px)/.98 var(--sans);font-variation-settings:"wdth" 64;font-stretch:64%;text-transform:uppercase;letter-spacing:-.008em;color:var(--papel);text-wrap:balance}
+.i-lead::after{content:"";display:block;width:56px;height:2px;margin:clamp(18px,3.4vh,34px) auto 0;background:var(--ambar)}
+.i-txt{max-width:34em;margin-top:clamp(14px,2.6vh,26px)!important;font:300 clamp(17px,min(1.65vw,3vh),25px)/1.42 var(--display);font-variation-settings:"opsz" 36;color:#DAD5CB;text-wrap:pretty}
+.i-txt strong{font-weight:600;color:var(--papel)}
+.i-fim{max-width:31em;margin-top:clamp(18px,3.4vh,34px)!important;font:italic 300 clamp(18px,min(1.85vw,3.3vh),28px)/1.38 var(--display);font-variation-settings:"opsz" 36;color:var(--papel);text-wrap:balance}
+@media(max-width:760px){.intro{padding:76px 22px 80px}.i-lead{font-size:clamp(28px,8.4vw,40px)}.i-txt{font-size:16px}.i-fim{font-size:17px}}
+.cap .n{font:400 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8E897E}
+.cap h2{margin:22px 0 0;font:300 clamp(52px,9vw,132px)/.9 var(--display);letter-spacing:-.025em;font-variation-settings:"opsz" 144}
+.cap p{margin:26px 0 0;max-width:27em;font:400 clamp(17px,1.6vw,21px)/1.5 var(--display);color:#CFCABF}
+
+/* ---------- índice ---------- */
+.idx{position:fixed;inset:0;z-index:40;background:var(--tinta);overflow-y:auto;padding:76px max(4vw,14px) 80px;
+  opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.idx.open{opacity:1;visibility:visible}
+.idx header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 auto 28px;max-width:1400px;flex-wrap:wrap}
+.idx h3{margin:0;font:300 clamp(36px,5vw,64px)/1 var(--display)}
+.idx header span{font:400 11px/1 var(--mono);color:#8E897E;letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:22px 14px;max-width:1400px;margin:auto}
+.grid button{display:block;text-align:left}
+.grid .th{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1d1c18}
+.grid .th img,.grid .th .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .3s}
+.grid .th .ph b{font-size:96px}.grid .th .ph span{display:none}
+.grid button:hover .th img,.grid button:hover .th .ph{transform:scale(1.04)}
+.grid p{margin:10px 0 0;display:flex;justify-content:space-between;gap:10px;font:400 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A8A398}
+
+/* ---------- sobre ---------- */
+.sobre{position:relative;z-index:2;background:var(--tinta);color:var(--papel);padding:clamp(72px,8vw,112px) max(6vw,20px) 44px}
+.sobre .w{max-width:1240px;margin:auto;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,7vw,120px);row-gap:0;align-items:center}
+.perfil{display:flex;flex-direction:column;align-items:center;text-align:center}
+.avatar{position:relative;width:clamp(180px,22vw,280px);aspect-ratio:1;border-radius:50%;padding:7px}
+.avatar .anel{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,var(--ambar),#E2A15C,#F4F2EC 45%,#8E3F22 70%,var(--ambar));}
+.avatar img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--tinta);filter:grayscale(.15)}
+.nome{margin-top:24px;font:600 clamp(26px,2.4vw,34px)/1.05 var(--display);letter-spacing:-.01em}
+.handle{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:6px;font:400 13px/1 var(--mono);color:#A8A398;text-decoration:none;transition:color .2s}
+.handle:hover{color:var(--papel)}
+.handle svg{width:17px;height:17px}
+.bio h2{margin:0 0 28px;display:flex;align-items:center;gap:14px;font:500 13px/1 var(--sans);color:#A8A398}
+.bio h2::before{content:"";width:44px;height:2px;background:var(--ambar)}
+.bio p{margin:0 0 1.1em;max-width:36em;font-size:17px;line-height:1.65;color:#CFCABF}
+.bio .bio-lead{font:300 clamp(21px,2vw,29px)/1.32 var(--display);letter-spacing:-.008em;color:var(--papel);margin-bottom:1.2em;text-wrap:pretty}
+.sobre footer{grid-column:1/-1}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:clamp(48px,6vw,80px);padding-top:28px;border-top:1px solid #3A382F}
+.a1-w{font:600 clamp(40px,5vw,64px)/.85 var(--display);text-transform:uppercase;letter-spacing:-.015em}
+.a1-w .dot{color:var(--ambar)}
+.a1-desc{margin-top:14px;display:flex;align-items:center;gap:12px;font:500 10px/1 var(--sans);letter-spacing:.4em;text-transform:uppercase;color:#CFCABF}
+.a1-desc .rule{width:44px;height:2px;background:var(--ambar)}
+footer .ct{font-size:14px;color:#A8A398;text-align:center;width:100%}
+footer .ct a{color:var(--ink)}
+
+@media(max-width:760px){
+  .abre{align-content:end;padding-bottom:96px}
+  .abre img.bg{object-position:58% 45%;transform-origin:58% 45%;transform:scale(1.08)}
+  .ready .abre .bg{transform:scale(1)}
+  .abre .veu{background:linear-gradient(180deg,rgba(20,19,15,.4) 0,transparent 20%,transparent 38%,rgba(20,19,15,.9) 72%)}
+  .sobre .w{grid-template-columns:minmax(0,1fr);gap:40px}
+  footer .ct{text-align:left}
+  .leg .d{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .q img,.q .ph,.abre .bg,.menu,.idx{transition:none!important}.desce{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+
+<div class="pill menu" id="menu">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuNav" data-cur>Menu<i></i></button>
+  <nav id="menuNav">
+    <button data-go="inicio">Início</button>
+    <button data-go="ensaio">Ensaio</button>
+    <button data-go="indice">Índice</button>
+    <button data-go="sobre">Sobre</button>
+    <small>Maio · 2024 · RS</small>
+  </nav>
+</div>
+
+<div class="pill leg" id="leg" aria-live="polite">
+  <span class="t" id="legT">Natureza em Fúria</span>
+  <span class="d" id="legD">Maio de 2024</span>
+  <span class="g"><span id="legN">00/00</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><defs><clipPath id="cc"><circle cx="8" cy="8" r="6"/></clipPath></defs>
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <rect id="nivel" x="0" y="16" width="16" height="16" fill="currentColor" clip-path="url(#cc)"/></svg></span>
+</div>
+
+<main id="ensaio">
+  <section class="q abre" id="inicio" data-t="Natureza em Fúria" data-d="Maio de 2024">
+    <div class="txt">
+      <h1><span>Natureza</span><span>em Fúria</span></h1>
+      <p class="sub">Fotografias da maior enchente<br>da história do Rio Grande do Sul</p>
+      <div class="cred">
+        <a class="ig" href="https://www.instagram.com/mauriciotonetto/" target="_blank" rel="noopener" aria-label="Instagram @mauriciotonetto"><span class="ig-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg></span>@mauriciotonetto</a></div>
+    </div>
+    <img class="bg" src="capa.jpg" alt="" aria-hidden="true">
+    <div class="veu"></div>
+    <div class="desce">Role para baixo</div>
+  </section>
+</main>
+
+<div class="idx" id="idx" role="dialog" aria-modal="true" aria-label="Índice das fotografias">
+  <header><h3>Índice</h3><span id="idxN"></span></header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<section class="sobre" id="sobre">
+  <div class="w">
+    <div class="perfil">
+      <div class="avatar"><span class="anel"></span><img src="autor.jpg" alt="Retrato de Mauricio Tonetto" loading="lazy"></div>
+      <div class="nome">Mauricio Tonetto</div>
+      <a class="handle" href="https://www.instagram.com/mauriciotonetto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor"/></svg>@mauriciotonetto</a>
+    </div>
+    <div class="bio">
+      <h2>Sobre o autor</h2>
+      <p class="bio-lead">Jornalista com mais de 15 anos de experiência no Digital. Mestre em Comunicação pela PUCRS, MBA em Novas Mídias pela ESPM-Sul. Fotógrafo, videomaker e especialista em conteúdo digital e gestão de redes sociais.</p>
+      <p>Foi repórter no jornal Zero Hora, na Rádio Gaúcha e no portal de notícias Terra, diretor de Comunicação Digital no Governo do Rio Grande do Sul, analista de Redes Sociais na Prefeitura de Porto Alegre e coordenador de Comunicação na Assembleia Legislativa do Rio Grande do Sul.</p>
+      <p>Desde 2021, integra o núcleo de comunicação digital do governador Eduardo Leite. Vencedor de dois prêmios ARI de Jornalismo e finalista dos prêmios Petrobras e CNI.</p>
+    </div>
+    <footer>
+      <div class="ct">Fotografias © Mauricio Tonetto. Todos os direitos reservados.</div>
+    </footer>
+  </div>
+</section>
+
+<script>
+{
+/* ======== CONTEÚDO — troque aqui ========
+   foto: src (caminho do arquivo), local, data, fit ('cover' tela cheia | 'contain' com margem), alt
+   cap:  capítulo com número, título, data e texto curto */
+const DADOS = [
+  {intro:true, rotulo:'Apresentação', data:'Abril — maio de 2024', html:`
+    <p class="i-lead">O Rio Grande do Sul enfrentou, em abril e maio de 2024, uma catástrofe sem precedentes.</p>
+    <p class="i-txt">Mais de <strong>6 milhões de pessoas</strong> foram afetadas no maior desastre climático da história do Estado. Em setembro de 2023, uma prévia da grande enchente já havia sido vista no Vale do Taquari.</p>
+    <p class="i-txt">As imagens a seguir mostram o drama, os estragos, a impotência diante da fúria da natureza, os bastidores políticos e a esperança da reconstrução.</p>
+    <p class="i-fim">Estive nesse front inúmeras vezes e fui testemunha, em primeira mão, de tudo isso. O que apresento é um fragmento dessa memória histórica.</p>`},
+  /* FOTOS — em ordem */
+  {"src": "fotos/01.jpg", "local": "Muçum, Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/02.jpg", "local": "Muçum, Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/03.jpg", "local": "Muçum, Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/04.jpg", "local": "Centro Histórico, Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/05.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/06.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/07.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/08.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/09.jpg", "local": "Encantado, Vale do Taquari", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/10.jpg", "local": "Canoas", "data": "Maio 2024", "v": false},
+  {"src": "fotos/11.jpg", "local": "São Leopoldo", "data": "Maio 2024", "v": false},
+  {"src": "fotos/12.jpg", "local": "Canoas", "data": "Maio 2024", "v": false},
+  {"src": "fotos/13.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/14.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/15.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/16.jpg", "local": "Aeroporto de Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/17.jpg", "local": "BR-116, Região Metropolitana de Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/18.jpg", "local": "Instituto de Educação Paulo Freire, São Sebastião do Caí", "data": "Maio 2024", "v": false},
+  {"src": "fotos/19.jpg", "local": "Colinas", "data": "Maio 2024", "v": true},
+  {"src": "fotos/20.jpg", "local": "Colinas", "data": "Maio 2024", "v": true},
+  {"src": "fotos/21.jpg", "local": "Colinas", "data": "Maio 2024", "v": true},
+  {"src": "fotos/22.jpg", "local": "Colinas", "data": "Maio 2024", "v": false},
+  {"src": "fotos/23.jpg", "local": "Colinas", "data": "Maio 2024", "v": false},
+  {"src": "fotos/24.jpg", "local": "Estrela", "data": "Maio 2024", "v": false},
+  {"src": "fotos/25.jpg", "local": "Arroio do Meio", "data": "Maio 2024", "v": false},
+  {"src": "fotos/26.jpg", "local": "Cruzeiro do Sul", "data": "Maio 2024", "v": false},
+  {"src": "fotos/27.jpg", "local": "Cruzeiro do Sul", "data": "Maio 2024", "v": false},
+  {"src": "fotos/28.jpg", "local": "Praia do Laranjal, Pelotas", "data": "Maio 2024", "v": false},
+  {"src": "fotos/29.jpg", "local": "Estrela", "data": "Maio 2024", "v": false},
+  {"src": "fotos/30.jpg", "local": "Vale do Taquari", "data": "Maio 2024", "v": false},
+  {"src": "fotos/31.jpg", "local": "Voluntários no Vale do Taquari", "data": "Maio 2024", "v": true},
+  {"src": "fotos/32.jpg", "local": "Voluntários no Vale do Taquari", "data": "Maio 2024", "v": true},
+  {"src": "fotos/33.jpg", "local": "Voluntários no Vale do Taquari", "data": "Maio 2024", "v": true},
+  {"src": "fotos/34.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/35.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/36.jpg", "local": "Muçum", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/37.jpg", "local": "Muçum", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/38.jpg", "local": "Muçum", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/39.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/40.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/41.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/42.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/43.jpg", "local": "Muçum", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/44.jpg", "local": "Encantado", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/45.jpg", "local": "Encantado", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/46.jpg", "local": "Encantado", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/47.jpg", "local": "Santa Maria", "data": "Maio 2024", "v": false},
+  {"src": "fotos/48.jpg", "local": "Orla do Gasômetro", "data": "Maio 2024", "v": false},
+  {"src": "fotos/49.jpg", "local": "Orla do Gasômetro", "data": "Maio 2024", "v": false},
+  {"src": "fotos/50.jpg", "local": "Corpo de Bombeiros do RS", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/51.jpg", "local": "Corpo de Bombeiros do RS", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/52.jpg", "local": "Encantado", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/53.jpg", "local": "Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/54.jpg", "local": "Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/55.jpg", "local": "Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/56.jpg", "local": "Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/57.jpg", "local": "Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/58.jpg", "local": "Vale do Taquari", "data": "Setembro 2023", "v": true},
+  {"src": "fotos/59.jpg", "local": "Encantado", "data": "Setembro 2023", "v": false},
+  {"src": "fotos/60.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/61.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/62.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/63.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/64.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/65.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/66.jpg", "local": "Orla do Gasômetro", "data": "Maio 2024", "v": true},
+  {"src": "fotos/67.jpg", "local": "Orla do Gasômetro", "data": "Maio 2024", "v": true},
+  {"src": "fotos/68.jpg", "local": "Orla do Gasômetro", "data": "Maio 2024", "v": true},
+  {"src": "fotos/69.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/70.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/71.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/72.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/73.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/74.jpg", "local": "Orla do Gasômetro, Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/75.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/76.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/77.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/78.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/79.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/80.jpg", "local": "Eldorado do Sul", "data": "Maio 2024", "v": false},
+  {"src": "fotos/81.jpg", "local": "Palácio Piratini, Porto Alegre", "data": "Maio 2024", "v": false},
+  {"src": "fotos/82.jpg", "local": "Abrigos de Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/83.jpg", "local": "Abrigos de Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/84.jpg", "local": "Abrigos de Porto Alegre", "data": "Maio 2024", "v": true},
+  {"src": "fotos/85.jpg", "local": "Abrigos de Porto Alegre", "data": "Maio 2024", "v": false, "g": "85-86"},
+  {"src": "fotos/86.jpg", "local": "Abrigos de Porto Alegre", "data": "Maio 2024", "v": true, "g": "85-86"},
+  {"src": "fotos/87.jpg", "local": "Palácio Piratini", "data": "Maio 2024", "v": true, "g": "87-89"},
+  {"src": "fotos/88.jpg", "local": "Palácio Piratini", "data": "Maio 2024", "v": true, "g": "87-89"},
+  {"src": "fotos/89.jpg", "local": "Palácio Piratini", "data": "Maio 2024", "v": true, "g": "87-89"},
+  {"src": "fotos/90.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "90-92"},
+  {"src": "fotos/91.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "90-92"},
+  {"src": "fotos/92.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "90-92"},
+  {"src": "fotos/93.jpg", "local": "Canoas", "data": "Maio 2024", "v": false, "g": "93"},
+  {"src": "fotos/94.jpg", "local": "Região Metropolitana de Porto Alegre", "data": "Maio 2024", "v": false, "g": "94"},
+  {"src": "fotos/95.jpg", "local": "Parque da Expointer, Esteio", "data": "Maio 2024", "v": false, "g": "95"},
+  {"src": "fotos/96.jpg", "local": "Arena do Grêmio, Porto Alegre", "data": "Maio 2024", "v": false, "g": "96"},
+  {"src": "fotos/97.jpg", "local": "Aeroporto de Porto Alegre", "data": "Maio 2024", "v": false, "g": "97"},
+  {"src": "fotos/98.jpg", "local": "Aeroporto de Porto Alegre", "data": "Maio 2024", "v": false, "g": "98"},
+  {"src": "fotos/99.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "99-101"},
+  {"src": "fotos/100.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "99-101"},
+  {"src": "fotos/101.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "99-101"},
+  {"src": "fotos/102.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "102-104"},
+  {"src": "fotos/103.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "102-104"},
+  {"src": "fotos/104.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "102-104"},
+  {"src": "fotos/105.jpg", "local": "Aeroporto de Porto Alegre", "data": "Maio 2024", "v": false, "g": "105"},
+  {"src": "fotos/106.jpg", "local": "Aeroporto de Porto Alegre", "data": "Maio 2024", "v": false, "g": "106"},
+  {"src": "fotos/107.jpg", "local": "Vale do Taquari e Arroio do Meio", "data": "Maio 2024", "v": true, "g": "107-109"},
+  {"src": "fotos/108.jpg", "local": "Vale do Taquari e Arroio do Meio", "data": "Maio 2024", "v": true, "g": "107-109"},
+  {"src": "fotos/109.jpg", "local": "Vale do Taquari e Arroio do Meio", "data": "Maio 2024", "v": true, "g": "107-109"},
+  {"src": "fotos/110.jpg", "local": "Lajeado", "data": "Maio 2024", "v": false, "g": "110-111"},
+  {"src": "fotos/111.jpg", "local": "Lajeado", "data": "Maio 2024", "v": true, "g": "110-111"},
+  {"src": "fotos/112.jpg", "local": "Cruzeiro do Sul", "data": "Maio 2024", "v": true, "g": "112-114"},
+  {"src": "fotos/113.jpg", "local": "Cruzeiro do Sul", "data": "Maio 2024", "v": true, "g": "112-114"},
+  {"src": "fotos/114.jpg", "local": "Cruzeiro do Sul", "data": "Maio 2024", "v": true, "g": "112-114"},
+  {"src": "fotos/115.jpg", "local": "Centro de Porto Alegre", "data": "Maio 2024", "v": false, "g": "115"},
+  {"src": "fotos/116.jpg", "local": "Feliz", "data": "Maio 2024", "v": false, "g": "116-117"},
+  {"src": "fotos/117.jpg", "local": "Feliz", "data": "Maio 2024", "v": true, "g": "116-117"},
+  {"src": "fotos/118.jpg", "local": "Pelotas", "data": "Maio 2024", "v": true, "g": "118-120"},
+  {"src": "fotos/119.jpg", "local": "Pelotas", "data": "Maio 2024", "v": true, "g": "118-120"},
+  {"src": "fotos/120.jpg", "local": "Pelotas", "data": "Maio 2024", "v": true, "g": "118-120"},
+  {"src": "fotos/121.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "121-125", "max": 5},
+  {"src": "fotos/122.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "121-125", "max": 5},
+  {"src": "fotos/123.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "121-125", "max": 5},
+  {"src": "fotos/124.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "121-125", "max": 5},
+  {"src": "fotos/125.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": true, "g": "121-125", "max": 5},
+  {"src": "fotos/126.jpg", "local": "Rio Grande do Sul", "data": "Maio 2024", "v": true, "g": "126-128"},
+  {"src": "fotos/127.jpg", "local": "Rio Grande do Sul", "data": "Maio 2024", "v": true, "g": "126-128"},
+  {"src": "fotos/128.jpg", "local": "Rio Grande do Sul", "data": "Maio 2024", "v": true, "g": "126-128"},
+  {"src": "fotos/129.jpg", "local": "Porto Alegre", "data": "Maio 2024", "v": false, "g": "129"},
+  {"src": "fotos/130.jpg", "local": "Instituto de Educação Paulo Freire, São Sebastião do Caí", "data": "Maio 2024", "v": false, "g": "130"},
+  {"src": "fotos/131.jpg", "local": "Reconstrução", "data": "Setembro 2024", "v": true, "g": "131-133"},
+  {"src": "fotos/132.jpg", "local": "Reconstrução", "data": "Setembro 2024", "v": true, "g": "131-133"},
+  {"src": "fotos/133.jpg", "local": "Reconstrução", "data": "Setembro 2024", "v": true, "g": "131-133"},
+  {"src": "fotos/134.jpg", "local": "Pedro Ortaça", "data": "Setembro 2024", "v": false, "g": "134"},
+  {"src": "fotos/135.jpg", "local": "Reabertura do Aeroporto de Porto Alegre", "data": "Outubro 2024", "v": false, "g": "135"},
+  {"src": "fotos/136.jpg", "local": "Reabertura do Aeroporto de Porto Alegre", "data": "Outubro 2024", "v": false, "g": "136-137"},
+  {"src": "fotos/137.jpg", "local": "Reabertura do Aeroporto de Porto Alegre", "data": "Outubro 2024", "v": true, "g": "136-137"},
+  {"src": "fotos/138.jpg", "local": "Reconstrução", "data": "Fevereiro 2025", "v": true, "g": "138-139"},
+  {"src": "fotos/139.jpg", "local": "Reconstrução", "data": "Fevereiro 2025", "v": false, "g": "138-139"},
+  {"src": "fotos/140.jpg", "local": "Reconstrução", "data": "Novembro 2024", "v": false, "g": "140"},
+];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TONS = [[30,'28%','72%'],[200,'70%','30%'],[38,'50%','85%'],[210,'20%','40%'],[25,'80%','60%'],[190,'45%','20%']];
+let nf = 0;
+const pad2 = n => String(n).padStart(2, '0');
+const fotos = [];
+const ph = (n, i, lbl) => { const [h,x,y] = TONS[i % TONS.length];
+  return `<div class="ph" style="--h:${h};--x:${x};--y:${y}"><b>${String(n).padStart(2,'0')}</b><span>${lbl}</span></div>`; };
+
+const ensaio = document.getElementById('ensaio');
+/* agrupa fotos verticais consecutivas em trios */
+const quadros = [];
+for (const d of DADOS) {
+  const ult = quadros[quadros.length - 1];
+  if (d.src && d.v && ult && ult.trio && ult.trio.length < (ult.trio[0].max || 3) && ult.trio[0].g === d.g) ult.trio.push(d);
+  else if (d.src && d.v) quadros.push({trio: [d]});
+  else quadros.push(d);
+}
+/* vertical sozinha + horizontal vizinha = um quadro duplo (prefere a seguinte) */
+const ehH = q => q && q.src && !q.v;
+for (let i = 0; i < quadros.length; i++) {
+  const q = quadros[i];
+  if (!q.trio || q.trio.length !== 1) continue;
+  const g = q.trio[0].g;
+  if (g && ehH(quadros[i - 1]) && quadros[i - 1].g === g) { quadros.splice(i - 1, 2, {dupla: [quadros[i - 1], q.trio[0]]}); i--; continue; }
+  if (ehH(quadros[i + 1])) { quadros.splice(i, 2, {dupla: [q.trio[0], quadros[i + 1]]}); }
+  else if (ehH(quadros[i - 1])) { quadros.splice(i - 1, 2, {dupla: [quadros[i - 1], q.trio[0]]}); i--; }
+}
+const uniq = a => [...new Set(a.filter(Boolean))].join(' · ');
+const pic = (d, eager) => `<img src="${esc(d.src)}" alt="${esc(d.alt || d.local)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+const html = quadros.map((d, i) => {
+  if (d.intro) return `<section class="q intro" data-t="${esc(d.rotulo)}" data-d="${esc(d.data)}"><div class="i-box">${d.html}</div></section>`;
+  if (d.cap) return `<section class="q cap" data-t="${esc(d.cap + ' · ' + d.titulo)}" data-d="${esc(d.data)}">
+      <div class="n">${esc(d.cap)} · ${esc(d.data)}</div><h2>${esc(d.titulo)}</h2><p>${esc(d.texto)}</p></section>`;
+  const grupo = d.trio || d.dupla || [d], ini = nf + 1;
+  grupo.forEach(f => { nf++; fotos.push({...f, n: nf, q: i + 1}); });
+  const num = grupo.length > 1 ? pad2(ini) + '–' + pad2(nf) : pad2(nf);
+  const t = esc(uniq(grupo.map(f => f.local))), dt = esc(uniq(grupo.map(f => f.data)));
+  if (d.trio) return `<section class="q tri n${grupo.length}" data-cur data-t="${t}" data-d="${dt}" data-n="${num}">
+      <div class="trio">${grupo.map((f, k) => `<figure style="--k:${k}">${pic(f, nf < 4)}</figure>`).join('')}</div></section>`;
+  if (d.dupla) return `<section class="q duo" data-cur data-t="${t}" data-d="${dt}" data-n="${num}">
+      <div class="dupla">${grupo.map((f, k) => `<figure class="${f.v ? 'fv' : 'fh'}" style="--k:${k}">${pic(f, false)}</figure>`).join('')}</div></section>`;
+  return `<section class="q h" data-cur data-t="${t}" data-d="${dt}" data-n="${num}">${pic(d, nf < 3)}</section>`;
+}).join('');
+ensaio.insertAdjacentHTML('beforeend', html);
+
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add('ready'), 80));
+
+/* ======== legenda, nível e quadro ativo ======== */
+const qs = [...document.querySelectorAll('.q')];
+const leg = document.getElementById('leg'), legT = document.getElementById('legT'), legD = document.getElementById('legD'),
+      legN = document.getElementById('legN'), nivel = document.getElementById('nivel');
+const total = fotos.length, pad = n => String(n).padStart(2, '0');
+let atual = -1;
+const fh = () => qs[0].offsetHeight;
+function upd() {
+  const h = fh(), y = scrollY - ensaio.offsetTop;
+  const i = Math.max(0, Math.min(qs.length - 1, Math.round(y / h)));
+  const p = Math.max(0, Math.min(1, y / (h * (qs.length - 1))));
+  nivel.setAttribute('y', 15 - 14 * p);
+  leg.classList.toggle('hide', y > h * (qs.length - .5));
+  if (i === atual) return;
+  atual = i; const q = qs[i];
+  qs.forEach((e, k) => e.classList.toggle('on', k <= i));
+  legT.textContent = q.dataset.t; legD.textContent = q.dataset.d;
+  let n = '00'; for (let k = 0; k <= i; k++) if (qs[k].dataset.n) n = qs[k].dataset.n;
+  legN.textContent = n + '/' + pad(total);
+}
+addEventListener('scroll', upd, {passive: true}); addEventListener('resize', () => { atual = -1; upd(); }); upd();
+const irPara = i => scrollTo({top: ensaio.offsetTop + i * fh(), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+
+/* ======== menu ======== */
+const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+const setMenu = o => { menu.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); };
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
+
+/* ======== índice ======== */
+const idx = document.getElementById('idx');
+document.getElementById('idxN').textContent = total + ' fotografias';
+document.getElementById('grid').innerHTML = fotos.map(f => `<button data-q="${f.q}" data-cur>
+  <div class="th">${f.src ? `<img src="${esc(f.src)}" alt="" loading="lazy">` : ph(f.n, f.n, '')}</div>
+  <p><span>${pad(f.n)} · ${esc(f.local)}</span><span>${esc(f.data)}</span></p></button>`).join('');
+const setIdx = o => { idx.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) idx.scrollTop = 0; else document.getElementById('cur').classList.remove('big'); };
+idx.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; setIdx(false); irPara(+b.dataset.q); });
+
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.go; setMenu(false);
+  if (g === 'indice') return setIdx(true);
+  setIdx(false);
+  if (g === 'inicio') irPara(0);
+  else if (g === 'ensaio') irPara(1);
+  else document.getElementById('sobre').scrollIntoView({behavior: 'smooth'});
+}));
+
+/* ======== teclado ======== */
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { setMenu(false); setIdx(false); return; }
+  if (idx.classList.contains('open')) return;
+  const y = scrollY - ensaio.offsetTop; if (y > fh() * (qs.length - 1) + 10) return;
+  if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); irPara(Math.min(qs.length - 1, atual + 1)); }
+  if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); irPara(Math.max(0, atual - 1)); }
+});
+
+/* ======== cursor ======== */
+const cur = document.getElementById('cur');
+if (matchMedia('(pointer:fine)').matches) {
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY;
+    cur.classList.toggle('big', !!e.target.closest('.grid [data-cur]')); });
+  const loop = () => { cx += (mx - cx) * .22; cy += (my - cy) * .22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); };
+  loop();
+}
+}
+</script>
+</body>
+</html>
